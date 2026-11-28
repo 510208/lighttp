@@ -22,6 +22,7 @@ interface Props {
     | "successText"
     | "loading"
     | "loadingText"
+    | "cancelled"
     | "none";
   class?: string;
   icon?: any; // 可選的圖標屬性，類型為任何（通常是Lucide圖標組件）
@@ -36,6 +37,7 @@ const statusColors = {
   successText: "text-lh-green",
   loading: "bg-lh-peach text-lh-base",
   loadingText: "text-lh-peach",
+  cancelled: "text-lh-yellow",
   none: "hover:bg-lh-surface-0 transition-colors duration-200 text-white pointer-events-none text-lh-subtext-0",
 };
 const generalClass = "px-3 text-xs flex h-full items-center flex gap-1";

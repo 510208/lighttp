@@ -44,17 +44,30 @@ import {
   Globe,
   GlobeOff,
   GlobeLock,
+  Ban,
 } from "@lucide/vue";
 
 import { useResponseStore } from "@/stores/useResponseStore.ts";
 import { useRequestStore } from "@/stores/useRequestStore.ts";
-import { watch, ref, onMounted } from "vue";
+import { useWorkspaceStore } from "@/stores/useWorkspaceStore.ts";
+import { useExecutionStore } from "@/stores/useExecutionStore.ts";
+import { watch, ref, computed, onMounted } from "vue";
 import { useI18n } from "vue-i18n";
 
 const { t } = useI18n();
 
 const requestStore = useRequestStore();
 const responseStore = useResponseStore();
+const workspace = useWorkspaceStore();
+const executionStore = useExecutionStore();
+
+// 目前分頁最近一次請求的執行狀態，用於顯示「已取消」。
+const executionStatus = computed(() => {
+  const execution = workspace.activeTabId
+    ? executionStore.executions[workspace.activeTabId]
+    : undefined;
+  return execution?.status;
+});
 
 const requestTime = ref<number | null>(null);
 const leftSideStatus = ref({
@@ -71,6 +84,7 @@ const leftSideStatus = ref({
     | "successText"
     | "loading"
     | "loadingText"
+    | "cancelled"
     | "none";
   icon?: any; // 圖標為lucide圖標組件
   iconClass?: string;
@@ -99,10 +113,20 @@ onMounted(async () => {
   appVersion.value = await getVersion();
 });
 
-// 監視 responseStore 的 status 屬性，當它改變時修改左側的狀態顯示
+// 監視 responseStore 的 status 屬性與執行狀態，當它們改變時修改左側的狀態顯示
 watch(
-  () => responseStore.status,
-  (newStatus) => {
+  [() => responseStore.status, executionStatus],
+  ([newStatus, execution]) => {
+    // 請求被取消時顯示「已取消」，不要顯示舊回應的狀態。
+    if (execution === "cancelled") {
+      leftSideStatus.value.statProp = "cancelled";
+      leftSideStatus.value.content = t(
+        "home.status_bar.left_side_status.cancelled",
+      );
+      leftSideStatus.value.icon = Ban;
+      leftSideStatus.value.iconClass = undefined;
+      return;
+    }
     //#region status內為HTTP狀態碼，當為null時表示ready狀態
     if (newStatus === null) {
       // 當 status 是 "ready" 時，顯示 Ready

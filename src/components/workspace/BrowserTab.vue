@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
-import { AlertCircle, Globe, LoaderCircle, X } from "@lucide/vue";
+import { AlertCircle, Ban, Globe, LoaderCircle, X } from "@lucide/vue";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -103,6 +103,7 @@ const faviconUrl = computed(() => {
             v-else-if="status === 'error'"
             class="text-lh-red size-5"
           />
+          <Ban v-else-if="status === 'cancelled'" class="text-lh-yellow size-5" />
           <img
             v-else-if="faviconUrl && failedFavicon !== faviconUrl"
             :key="faviconUrl"
@@ -132,7 +133,9 @@ const faviconUrl = computed(() => {
           <span class="truncate">{{ title }}</span>
         </div>
         <p
-          v-if="status === 'pending' || status === 'error'"
+          v-if="
+            status === 'pending' || status === 'error' || status === 'cancelled'
+          "
           class="text-lh-subtext-0 mt-1"
         >
           {{ t("home.workspace.status." + status) }}
