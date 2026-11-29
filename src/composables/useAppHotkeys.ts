@@ -3,26 +3,37 @@ import hotkeys from "hotkeys-js";
 import { useSettingsStore } from "@/stores/useSettingsStore";
 import { FileHelpers, Request } from "@/services";
 import { useWorkspaceStore } from "@/stores/useWorkspaceStore";
+import { useExecutionStore } from "@/stores/useExecutionStore";
 
 export function useAppHotkeys() {
   const settingsStore = useSettingsStore();
   const workspace = useWorkspaceStore();
+  const executionStore = useExecutionStore();
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
 
   const handleWorkspaceShortcut = (event: KeyboardEvent) => {
-    if (
-      event.isComposing ||
-      event.altKey ||
-      !(isMac ? event.metaKey : event.ctrlKey)
-    )
-      return;
+    if (event.isComposing || event.altKey) return;
     // Leave component shortcuts and text selection available inside editors and dialogs.
     const target = event.target instanceof Element ? event.target : null;
     if (
-      target?.closest('[role="dialog"], [role="alertdialog"], .monaco-editor')
+      target?.closest(
+        '[role="dialog"], [role="alertdialog"], [role="listbox"], [role="menu"], .monaco-editor',
+      )
     )
       return;
     const key = event.key.toLowerCase();
+    // 等待回應時按 Esc 取消目前分頁的請求；其餘狀態不攔截 Esc。
+    if (key === "escape") {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const tabId = workspace.activeTabId;
+      if (!tabId || executionStore.executions[tabId]?.status !== "pending")
+        return;
+      event.preventDefault();
+      event.stopPropagation();
+      executionStore.cancelTabExecutions(tabId);
+      return;
+    }
+    if (!(isMac ? event.metaKey : event.ctrlKey)) return;
     if (
       /^[1-9]$/.test(key) &&
       target?.closest('input, textarea, [contenteditable="true"]')

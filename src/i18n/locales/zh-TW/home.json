@@ -91,6 +91,10 @@
 
   "home.response_panel.waiting_response.title": "等待回應中",
   "home.response_panel.waiting_response.description": "趁這個時間休息一下如何？",
+  "home.response_panel.waiting_response.cancel_button": "取消請求",
+
+  "home.response_panel.cancelled_response.title": "請求已取消",
+  "home.response_panel.cancelled_response.description": "你已取消這個請求，因此沒有收到任何回應。再次送出即可重新傳送。",
 
   "home.response_panel.error_response.title": "回應錯誤",
   "home.response_panel.error_response.description": "完了，出現錯誤了。請檢查以下資訊：",
@@ -144,6 +148,7 @@
   "home.status_bar.left_side_status.success": "成功 ({status})",
   "home.status_bar.left_side_status.error_client": "客戶端錯誤 ({status})",
   "home.status_bar.left_side_status.error_server": "伺服器錯誤 ({status})",
+  "home.status_bar.left_side_status.cancelled": "已取消",
   "home.status_bar.left_side_status.none": "無狀態",
 
   "home.status_bar.proxy_status.success_text": "代理已設置",
@@ -163,5 +168,6 @@
   "home.workspace.empty_description": "新增分頁以開始使用。每個分頁會分別保存自己的請求設定與回應。",
   "home.workspace.author_hint": "LigHTTP，由 {author} 用♥️在台灣開發",
   "home.workspace.status.pending": "正在傳送請求…",
-  "home.workspace.status.error": "請求失敗"
+  "home.workspace.status.error": "請求失敗",
+  "home.workspace.status.cancelled": "已取消請求"
 }

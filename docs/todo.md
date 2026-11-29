@@ -2,7 +2,7 @@ P0：核心請求能力
 這些是日常 API 開發最常用到的能力。
 
 - [x] Form Data / URL Encoded / Binary Body
-- [ ] Request 取消
+- [x] Request 取消
 - [x] 自訂 Timeout
 - [x] Cookie Jar 與 Cookie 管理
 - [ ] Response Pretty / Raw / Preview

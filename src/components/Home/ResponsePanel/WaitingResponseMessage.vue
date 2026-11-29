@@ -12,13 +12,34 @@
           {{ $t("home.response_panel.waiting_response.description") }}
         </p>
       </div>
+      <Button
+        variant="outline"
+        size="sm"
+        class="cursor-pointer"
+        @click="cancelRequest"
+      >
+        <X />
+        {{ $t("home.response_panel.waiting_response.cancel_button") }}
+      </Button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import IconContainer from "@/components/ui/icon-ct/IconContainer.vue";
-import { LoaderCircle } from "@lucide/vue";
+import { Button } from "@/components/ui/button";
+import { LoaderCircle, X } from "@lucide/vue";
+import { useWorkspaceStore } from "@/stores/useWorkspaceStore";
+import { useExecutionStore } from "@/stores/useExecutionStore";
+
+const workspace = useWorkspaceStore();
+const executionStore = useExecutionStore();
+
+function cancelRequest() {
+  const tabId = workspace.activeTabId;
+  // 此畫面只會在請求進行中顯示，直接取消目前分頁的執行。
+  if (tabId) executionStore.cancelTabExecutions(tabId);
+}
 </script>
 
 <style scoped></style>

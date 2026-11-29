@@ -91,6 +91,10 @@
 
   "home.response_panel.waiting_response.title": "Waiting for Response",
   "home.response_panel.waiting_response.description": "Take a break while you wait!",
+  "home.response_panel.waiting_response.cancel_button": "Cancel Request",
+
+  "home.response_panel.cancelled_response.title": "Request Cancelled",
+  "home.response_panel.cancelled_response.description": "You cancelled this request, so no response was received. Send it again to retry.",
 
   "home.response_panel.error_response.title": "Response Error",
   "home.response_panel.error_response.description": "Something went wrong. Please check the following information:",
@@ -144,6 +148,7 @@
   "home.status_bar.left_side_status.success": "Success ({status})",
   "home.status_bar.left_side_status.error_client": "Client Error ({status})",
   "home.status_bar.left_side_status.error_server": "Server Error ({status})",
+  "home.status_bar.left_side_status.cancelled": "Cancelled",
   "home.status_bar.left_side_status.none": "No Status",
 
   "home.status_bar.proxy_status.success_text": "Proxy Configured",
@@ -163,5 +168,6 @@
   "home.workspace.empty_description": "Create a request tab to get started. Each tab keeps its own request and response.",
   "home.workspace.author_hint": "LigHTTP，Built with ♥️ by {author} in Taiwan",
   "home.workspace.status.pending": "Sending request…",
-  "home.workspace.status.error": "Request failed"
+  "home.workspace.status.error": "Request failed",
+  "home.workspace.status.cancelled": "Request cancelled"
 }

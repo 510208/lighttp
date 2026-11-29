@@ -2,7 +2,7 @@
   <!-- 回應面板 -->
   <div
     class="bg-lh-surface border-lh-surface-variant @container flex h-full min-h-0 flex-col gap-0"
-    v-if="responseIsNormal === true"
+    v-if="responseIsNormal === true && executionStatus !== 'cancelled'"
   >
     <div class="mt-4 flex items-center gap-2 px-10 md:px-6">
       <h2 class="text-lh-overlay-2 mr-4 text-sm font-bold text-nowrap">
@@ -65,6 +65,8 @@
     <ActionDropdown />
   </div>
   <WaitingResponse v-else-if="responseIsNormal === undefined" />
+  <!-- 取消不是錯誤，優先於舊回應與錯誤畫面顯示。 -->
+  <CancelledResponse v-else-if="executionStatus === 'cancelled'" />
   <ErrorResponse v-else :responseStoreBody="responseStore.body" />
 </template>
 
@@ -76,15 +78,25 @@ import BodyPanel from "./body/BodyPanel.vue";
 import BinaryPanel from "./binary/BinaryPanel.vue";
 import HeaderTable from "./header/HeaderTable.vue";
 import WaitingResponse from "./WaitingResponseMessage.vue";
+import CancelledResponse from "./CancelledResponse.vue";
 import ErrorResponse from "./ErrorResponse.vue";
 
 import { useResponseStore } from "@/stores/useResponseStore.ts";
+import { useWorkspaceStore } from "@/stores/useWorkspaceStore.ts";
+import { useExecutionStore } from "@/stores/useExecutionStore.ts";
 import { computed } from "vue";
 
 import { Dot, Timer, File } from "@lucide/vue";
 import ActionDropdown from "@/components/Home/ResponsePanel/common/ActionDropdown.vue";
 
 const responseStore = useResponseStore();
+const workspace = useWorkspaceStore();
+const executionStore = useExecutionStore();
+const executionStatus = computed(
+  () =>
+    workspace.activeTabId &&
+    executionStore.executions[workspace.activeTabId]?.status,
+);
 const responseStatus = computed(() => {
   if (responseStore.status === undefined) return "loading";
   if (responseStore.status === null) return "none";
