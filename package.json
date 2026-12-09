@@ -34,7 +34,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cn": "^0.5.2",
-    "hotkeys-js": "^4.0.7",
+    "hotkeys-js": "^4.1.4",
     "htmlfy": "^1.0.1",
     "lucide-vue-next": "^1.0.0",
     "markdown-it-github-alerts": "^1.0.1",
